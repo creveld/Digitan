@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.audit-cache/
+.DS_Store
+/database/arcaea_database.db
+song_cache.db
+song_cache.db-wal
+song_cache.db-shm
+log/

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block header %}
+<h1>{% block title %}Index{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<hr>
+<h2>Main Menu</h2>
+<p class="lede">This is the background management assistance system of Arcaea Server, which can be used to do some simple operations.</p>
+
+<h3 class="sec"><span class="dot"></span>Game</h3>
+<div class="list-card">
+    <a class="row" href="{{ url_for('index.single_player_score') }}">Single player score query</a>
+    <a class="row" href="{{ url_for('index.single_player_ptt') }}">Single player PTT details</a>
+    <a class="row" href="{{ url_for('index.all_player') }}">All players</a>
+    <a class="row" href="{{ url_for('index.all_song') }}">All songs</a>
+    <a class="row" href="{{ url_for('index.all_character') }}">All characters</a>
+    <a class="row" href="{{ url_for('index.all_item') }}">All items</a>
+    <a class="row" href="{{ url_for('index.all_purchase') }}">All purchases</a>
+    <a class="row" href="{{ url_for('index.all_present') }}">All presents</a>
+    <a class="row" href="{{ url_for('index.all_redeem') }}">All redeem codes</a>
+    <a class="row" href="{{ url_for('index.single_chart_top') }}">Single chart top rankings</a>
+</div>
+
+<h3 class="sec"><span class="dot"></span>System</h3>
+<div class="list-card">
+    <a class="row" href="{{ url_for('index.update_database') }}">Update databases</a>
+    <a class="row" href="{{ url_for('index.edit_userpwd') }}">Change user password</a>
+    <a class="row" href="{{ url_for('index.ban_user') }}">Ban the user</a>
+    <a class="row" href="{{ url_for('index.change_score') }}">Delete scores</a>
+    <a class="row" href="{{ url_for('index.update_user_save') }}">Update user saves</a>
+    <a class="row" href="{{ url_for('index.change_song') }}">Change the songs</a>
+    <a class="row" href="{{ url_for('index.change_character') }}">Change the characters</a>
+    <a class="row" href="{{ url_for('index.change_item') }}">Change the items</a>
+    <a class="row" href="{{ url_for('index.change_purchase') }}">Change the purchases</a>
+    <a class="row" href="{{ url_for('index.change_purchase_item') }}">Change the purchase items</a>
+    <a class="row" href="{{ url_for('index.change_user') }}">Change user information</a>
+    <a class="row" href="{{ url_for('index.change_user_purchase') }}">Change user purchase information</a>
+    <a class="row" href="{{ url_for('index.change_present') }}">Change the presents</a>
+    <a class="row" href="{{ url_for('index.deliver_present') }}">Deliver the presents</a>
+    <a class="row" href="{{ url_for('index.change_redeem') }}">Change the redeem codes</a>
+</div>
+{% endblock %}

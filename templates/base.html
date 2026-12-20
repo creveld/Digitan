@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} - Arcaea Server</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{{ url_for('index.index') }}">Arcaea Server</a>
+        <nav class="topnav">
+            {% if g.user %}
+            <span class="nav-user">{{ g.user['username'] }}</span>
+            <a class="toplink" href="{{ url_for('index.index') }}">Home</a>
+            <a class="toplink" href="{{ url_for('login.logout') }}">Log Out</a>
+            {% else %}
+            <a class="toplink" href="{{ url_for('login.login') }}">Log In</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="page">
+        <section class="content">
+            <header class="page-head">{% block header %}{% endblock %}</header>
+            {% for message in get_flashed_messages() %}
+            <div class="flash">{{ message }}</div>
+            {% endfor %}
+            {% block content %}{% endblock %}
+        </section>
+        <footer id="footer" class="footer">Made by Lost@2020-2022</footer>
+    </main>
+</body>
+</html>
