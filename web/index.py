@@ -1,7 +1,7 @@
 import os
 import time
 
-from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 from werkzeug.utils import secure_filename
 
 import web.system
@@ -283,6 +283,8 @@ def update_database():
                     os.path.join(UPLOAD_FOLDER, filename))
                 flash('Success update data.')
             except Exception:
+                current_app.logger.exception(
+                    'Failed to update database from uploaded file %s', filename)
                 flash('Cannot update data.')
         else:
             error = 'Upload error.'
@@ -301,6 +303,7 @@ def update_song_hash():
         RefreshSongFileCache().run()
         flash('Success refresh data.')
     except Exception:
+        current_app.logger.exception('Failed to refresh song file hash cache')
         flash('Something error!')
     return render_template('web/updatedatabase.html')
 
@@ -313,6 +316,7 @@ def update_content_bundle():
         RefreshBundleCache().run()
         flash('Success refresh data.')
     except Exception:
+        current_app.logger.exception('Failed to refresh content bundle cache')
         flash('Something error!')
     return render_template('web/updatedatabase.html')
 
@@ -324,6 +328,7 @@ def update_world_map():
         RefreshWorldMapCache().run()
         flash('Success refresh data.')
     except Exception:
+        current_app.logger.exception('Failed to refresh world map cache')
         flash('Something error!')
     return render_template('web/updatedatabase.html')
 
@@ -475,6 +480,7 @@ def edit_char():
         else:
             level = None
     except Exception:
+        current_app.logger.warning('Invalid character edit input', exc_info=True)
         error = 'Wrong data.'
         flash(error)
         return redirect(url_for('index.change_character'))
@@ -552,6 +558,7 @@ def edit_user():
         else:
             ticket = None
     except Exception:
+        current_app.logger.warning('Invalid user edit input', exc_info=True)
         error = 'Wrong data.'
         flash(error)
         return redirect(url_for('index.change_user'))
@@ -629,6 +636,8 @@ def edit_user_purchase():
     try:
         method = request.form['method']
     except Exception:
+        current_app.logger.warning(
+            'Invalid user purchase edit input', exc_info=True)
         flash('Null Input.')
         return redirect(url_for('index.change_user_purchase'))
 
@@ -719,9 +728,12 @@ def change_item():
                 else:
                     is_available = 0
             except Exception:
+                current_app.logger.warning(
+                    'Invalid item is_available input', exc_info=True)
                 is_available = 0
 
         except Exception:
+            current_app.logger.warning('Invalid item edit input', exc_info=True)
             error = 'Wrong data.'
             flash(error)
             return redirect(url_for('index.change_item'))
@@ -752,6 +764,8 @@ def change_item_delete():
         item_id = request.form['item_id']
         item_type = request.form['type']
     except Exception:
+        current_app.logger.warning(
+            'Invalid item delete input', exc_info=True)
         error = 'Wrong data.'
         flash(error)
         return redirect(url_for('index.change_item'))
@@ -827,6 +841,8 @@ def change_purchase():
                 discount_reason = ''
 
         except Exception:
+            current_app.logger.warning(
+                'Invalid purchase edit input', exc_info=True)
             error = 'Wrong data.'
             flash(error)
             return redirect(url_for('index.change_purchase'))
@@ -857,6 +873,8 @@ def change_purchase_delete():
     try:
         purchase_name = request.form['purchase_name']
     except Exception:
+        current_app.logger.warning(
+            'Invalid purchase delete input', exc_info=True)
         error = 'Wrong data.'
         flash(error)
         return redirect(url_for('index.change_purchase'))
@@ -892,6 +910,8 @@ def change_purchase_item():
             item_type = request.form['type']
             amount = int(request.form['amount'])
         except Exception:
+            current_app.logger.warning(
+                'Invalid purchase item edit input', exc_info=True)
             error = 'Wrong data.'
             flash(error)
             return redirect(url_for('index.change_purchase_item'))
@@ -933,6 +953,8 @@ def change_purchase_item_delete():
         item_id = request.form['item_id']
         item_type = request.form['type']
     except Exception:
+        current_app.logger.warning(
+            'Invalid purchase item delete input', exc_info=True)
         error = 'Wrong data.'
         flash(error)
         return redirect(url_for('index.change_purchase_item'))
@@ -1072,6 +1094,7 @@ def add_present():
         expire_ts = int(time.mktime(time.strptime(
             expire_ts, '%Y-%m-%dT%H:%M'))) * 1000
     except Exception:
+        current_app.logger.warning('Invalid present input', exc_info=True)
         flash('Wrong data.')
         return redirect(url_for('index.change_present'))
 
@@ -1219,6 +1242,7 @@ def add_redeem():
         if redeem_amount:
             redeem_amount = int(redeem_amount)
     except Exception:
+        current_app.logger.warning('Invalid redeem input', exc_info=True)
         flash('Wrong data.')
         return redirect(url_for('index.change_redeem'))
 

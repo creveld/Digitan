@@ -92,7 +92,7 @@ class MapParser:
         `c` - database connection
         """
         return [UserMap(c, map_id, user) for map_id in MapParser.map_id_path.keys()]
-    
+
     @staticmethod
     @lru_cache(maxsize=128)
     def get_lephon_nell_phase(phase: int) -> list:
@@ -285,7 +285,7 @@ class Map:
         self.chain_info = raw_dict.get('chain_info')
         self.steps = (
             self.overwrite_steps
-            if self.overwrite_steps != None
+            if self.overwrite_steps is not None
             else [Step().from_dict(s) for s in raw_dict.get('steps')]
         )
 
@@ -1053,7 +1053,7 @@ class WorldSkillMixin:
         self.character_bonus_progress_normalized = self.user_play.rank_bonus * \
             0.1 * self.progress_normalized
         self.user.current_map.reclimb(self.final_progress, self.user_play)
-        
+
     def _skill_vita_arc(self) -> None:
         '''
             vita skill 2: far notes reduce over by 1
@@ -1062,7 +1062,7 @@ class WorldSkillMixin:
         over = self.character_used.overdrive.get_value(
             self.character_used.level)
         self.over_skill_increase = -min(x, over)
-        
+
     def _skill_maya_uncap(self) -> None:
         '''
         maya uncap skill: at 1/4 song progress, recovery rate fully converts to stat bonus
@@ -1154,7 +1154,7 @@ class BaseWorldPlay(WorldSkillMixin):
             r['fragment_multiply'] = self.user_play.fragment_multiply
         if self.user_play.prog_boost_multiply != 0:
             r['prog_boost_multiply'] = self.user_play.prog_boost_multiply
-            
+
         if arcmap.is_linkplay_allowed:
             r['linkplay_boost'] = self.linkplay_boost
             r['progress_before_linkplay_boost'] = self.progress_before_linkplay_boost
@@ -1192,7 +1192,7 @@ class BaseWorldPlay(WorldSkillMixin):
     @property
     def final_progress(self) -> float:
         raise NotImplementedError
-    
+
     @property
     def partner_multiply(self) -> float:
         raise NotImplementedError

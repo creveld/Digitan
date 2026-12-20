@@ -1,7 +1,7 @@
 from flask import Blueprint, request
 
 from core.error import DataExist, InputError, NoData
-from core.item import Item, ItemFactory
+from core.item import ItemFactory
 from core.sql import Connect, Query, Sql
 
 from .api_auth import api_try, request_json_handle, role_required

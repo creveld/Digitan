@@ -268,16 +268,18 @@ class UnlockUserItem(BaseOperation):
     ALLOW_TYPES = ['single', 'pack', 'world_song',
                    'course_banner', 'world_unlock', 'online_banner']
 
-    def __init__(self, user=None, method: str = 'unlock', item_types: list = ['single', 'pack']):
+    def __init__(self, user=None, method: str = 'unlock', item_types: list = None):
         self.user = user
         self.set_params(method=method, item_types=item_types)
 
-    def set_params(self, user_id: int = None, method: str = 'unlock', item_types: list = ['single', 'pack'], *args, **kwargs):
+    def set_params(self, user_id: int = None, method: str = 'unlock', item_types: list = None, *args, **kwargs):
         if user_id is not None:
             self.user = User()
             self.user.user_id = int(user_id)
         if method in ['unlock', 'lock']:
             self.method = method
+        if item_types is None:
+            item_types = ['single', 'pack']
         if isinstance(item_types, list) and all(i in self.ALLOW_TYPES for i in item_types):
             self.item_types = item_types
 

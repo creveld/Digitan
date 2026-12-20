@@ -1,3 +1,4 @@
 flask>=2.0.2
 cryptography>=35.0.0
 limits>=2.7.0
+waitress>=2.1.0

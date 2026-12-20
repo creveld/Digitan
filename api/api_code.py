@@ -37,8 +37,8 @@ CODE_MSG = {
 }
 
 
-def success_return(data: dict = {}, status: int = 200, msg: str = ''):
-    return jsonify({'code': 0, 'data': data, 'msg': msg}), status
+def success_return(data: dict = None, status: int = 200, msg: str = ''):
+    return jsonify({'code': 0, 'data': {} if data is None else data, 'msg': msg}), status
 
 
 def error_return(e: 'ArcError' = default_error, status: int = 200):

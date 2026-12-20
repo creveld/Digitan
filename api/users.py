@@ -187,6 +187,29 @@ def users_user_b30_get(user, user_id):
         return success_return({'user_id': user_id, 'b30_ptt': rating_sum / 30, 'data': r})
 
 
+@bp.route('/<int:user_id>/b50', methods=['GET'])
+@role_required(request, ['select', 'select_me'])
+@api_try
+def users_user_b50_get(user, user_id):
+    '''Query user best 50'''
+    if user_id <= 0:
+        return error_return(InputError(api_error_code=-110))
+    # Querying others requires select permission
+    if user_id != user.user_id and not user.role.has_power('select'):
+        return error_return(NoAccess('No permission', api_error_code=-1), 403)
+
+    with Connect() as c:
+        x = UserScoreList(c, UserInfo(c, user_id))
+        x.query.limit = 50
+        x.select_from_user()
+        if not x.scores:
+            raise NoData(
+                f'No best50 data of user `{user_id}`', api_error_code=-3)
+        r = x.to_dict_list()
+        rating_sum = sum(i.rating for i in x.scores)
+        return success_return({'user_id': user_id, 'b50_ptt': rating_sum / 50, 'data': r})
+
+
 @bp.route('/<int:user_id>/best', methods=['GET'])
 @role_required(request, ['select', 'select_me'])
 @request_json_handle(request, optional_keys=Constant.QUERY_KEYS)
@@ -209,7 +232,7 @@ def users_user_best_get(data, user, user_id):
         if not x.scores:
             raise NoData(
                 f'No best score data of user `{user_id}`', api_error_code=-3)
-        
+
         r = x.to_dict_list()
         return success_return({'user_id': user_id, 'data': r})
 

@@ -14,8 +14,11 @@ from .api_code import error_return
 from .constant import Constant
 
 
-def role_required(request, powers=[]):
+def role_required(request, powers=None):
     '''API token validation, written as a decorator'''
+    if powers is None:
+        powers = []
+
     def decorator(view):
         @wraps(view)
         def wrapped_view(*args, **kwargs):
@@ -50,7 +53,7 @@ def role_required(request, powers=[]):
     return decorator
 
 
-def request_json_handle(request, required_keys: list = [], optional_keys: list = [], must_change: bool = False, is_batch: bool = False):
+def request_json_handle(request, required_keys: list = None, optional_keys: list = None, must_change: bool = False, is_batch: bool = False):
     '''
         Extract post parameters and return a dict, written as a decorator
 
@@ -60,6 +63,8 @@ def request_json_handle(request, required_keys: list = [], optional_keys: list =
         `optional_keys`: `list` - optional parameters
         `must_change`: `bool` - when all parameters are optional, whether at least one change is required
     '''
+    required_keys = required_keys if required_keys is not None else []
+    optional_keys = optional_keys if optional_keys is not None else []
 
     def decorator(view):
         @wraps(view)
