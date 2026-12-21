@@ -1145,7 +1145,7 @@ class BaseWorldPlay(WorldSkillMixin):
                 r['base_progress'] = -6.115
                 r['progress'] = -6.115
 
-        if self.character_used.skill_id_displayed == 'skill_maya':
+        if self.character_used.skill_id_displayed in ('skill_maya', 'skill_insight_konzetsu'):
             r['char_stats']['skill_state'] = self.character_used.skill_state
 
         if self.user_play.stamina_multiply != 1:
@@ -1360,6 +1360,8 @@ class WorldPlay(BaseWorldPlay):
             prog += self.prog_tempest
         if self.prog_skill_increase:
             prog += self.prog_skill_increase
+        if self.character_used.skill_id_displayed == 'skill_insight_konzetsu':
+            prog += self.character_used.skill_state_insight_konzetsu
         return prog
 
     @property
@@ -1446,6 +1448,8 @@ class BeyondWorldPlay(BaseWorldPlay):
         overdrive = self.character_used.overdrive_value
         if self.over_skill_increase:
             overdrive += self.over_skill_increase
+        if self.character_used.skill_id_displayed == 'skill_insight_konzetsu':
+            overdrive += self.character_used.skill_state_insight_konzetsu
 
         return overdrive / 50
 
